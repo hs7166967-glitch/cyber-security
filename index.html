@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Learning Hub | Stay Smart. Stay Safe. Stay Secure!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --navy: #0a0e27;
+            --dark-navy: #050818;
+            --neon-blue: #00d4ff;
+            --electric-blue: #00a8ff;
+            --deep-blue: #1e3a8a;
+            --gold: #ffd700;
+            --dark-gold: #b8860b;
+            --white: #ffffff;
+            --light-gray: #e0e0e0;
+            --text-color: #e0e0e0;
+            --bg-color: #0a0e27;
+            --card-bg: rgba(30, 58, 138, 0.15);
+            --border-color: rgba(0, 212, 255, 0.3);
+            --shadow-neon: 0 0 20px rgba(0, 212, 255, 0.4);
+            --shadow-gold: 0 0 20px rgba(255, 215, 0, 0.4);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body.light-mode {
+            --navy: #f5f7fa;
+            --dark-navy: #ffffff;
+            --text-color: #1a1a2e;
+            --bg-color: #f5f7fa;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --border-color: rgba(30, 58, 138, 0.3);
+            --white: #1a1a2e;
+            --light-gray: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.4s, color 0.4s;
+        }
+
+        /* Animated Background Grid */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: gridMove 20s linear infinite;
+        }
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+
+        h1, h2, h3, h4 { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 1px; }
+        .mono { font-family: 'Share Tech Mono', monospace; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+
+        /* Section Title */
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title .subtitle {
+            color: var(--neon-blue);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.95rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        .section-title .neon-line {
+            width: 100px; height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--gold));
+            margin: 0 auto;
+            box-shadow: var(--shadow-neon);
+            border-radius: 2px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-neon {
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+        }
+        .btn-neon:hover {
+            background: var(--neon-blue);
+            color: var(--dark-navy);
+            box-shadow: var(--shadow-neon);
+            transform: translateY(-3px);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--dark-navy);
+            border: 2px solid var(--gold);
+        }
+        .btn-gold:hover {
+            box-shadow: var(--shadow-gold);
+            transform: translateY(-3px);
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .btn:hover::before { width: 300px; height: 300px; }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+        body.light-mode .navbar {
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--neon-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        .logo i { color: var(--gold); font-size: 1.8rem; }
+        .logo span { color: var(--gold); }
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            font-weight: 500;
+            color: var(--text-color);
+            position: relative;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--neon-blue); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+            box-shadow: 0 0 5px var(--gold);
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+        .nav-controls { display: flex; gap: 15px; align-items: center; }
+        .theme-toggle, .search-toggle {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--neon-blue);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-toggle:hover, .search-toggle:hover {
+            background: var(--neon-blue);
+            color: var(--dark-navy);
+            box-shadow: var(--shadow-neon);
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--neon-blue);
+            background: none;
+            border: none;
+        }
+
+        /* Search Overlay */
+        .search-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(5, 8, 24, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 150px;
+        }
+        .search-overlay.active { display: flex; }
+        .search-box {
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 20px 60px 20px 25px;
+            background: rgba(30, 58, 138, 0.2);
+            border: 2px solid var(--neon-blue);
+            border-radius: 10px;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            font-family: 'Rajdhani', sans-serif;
+            outline: none;
+            box-shadow: var(--shadow-neon);
+        }
+        .search-close {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .search-results {
+            margin-top: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .search-result-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .search-result-item:hover { background: rgba(0, 212, 255, 0.1); }
+        .search-result-item:last-child { border-bottom: none; }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, var(--dark-navy), var(--navy));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-color);
+            position: relative;
+            overflow: hidden;
+            padding: 100px 20px 50px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1), transparent 70%);
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+        .hero-content { max-width: 900px; position: relative; z-index: 2; animation: fadeInUp 1s ease; }
+        .hero .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            border-radius: 30px;
+            color: var(--neon-blue);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--neon-blue), var(--gold), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% auto;
+            animation: shimmer 3s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        .hero p { font-size: 1.3rem; margin-bottom: 35px; color: var(--light-gray); }
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+
+        /* Stats */
+        .stats-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.3), rgba(10, 14, 39, 0.8));
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-item {
+            padding: 20px;
+            border-right: 1px solid var(--border-color);
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            margin-bottom: 10px;
+        }
+        .stat-label {
+            color: var(--neon-blue);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Sections */
+        section { padding: 100px 0; position: relative; z-index: 1; }
+
+        /* Basics Cards */
+        .basics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .basic-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .basic-card::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--gold));
+            border-radius: 15px;
+            opacity: 0;
+            z-index: -1;
+            transition: var(--transition);
+        }
+        .basic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+            border-color: var(--neon-blue);
+        }
+        .basic-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--deep-blue));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-neon);
+            transition: var(--transition);
+        }
+        .basic-card:hover .basic-icon {
+            transform: rotateY(360deg);
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            box-shadow: var(--shadow-gold);
+        }
+        .basic-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--neon-blue);
+        }
+        .basic-card p {
+            color: var(--light-gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        .learn-more {
+            color: var(--gold);
+            font-weight: 600;
+            letter-spacing: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        .learn-more:hover { gap: 15px; color: var(--neon-blue); }
+
+        /* Courses */
+        .courses-section {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(10, 14, 39, 0.5));
+        }
+        .courses-filter {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 20px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--neon-blue);
+            color: var(--dark-navy);
+            border-color: var(--neon-blue);
+            box-shadow: var(--shadow-neon);
+        }
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .course-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+            border-color: var(--gold);
+        }
+        .course-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, var(--deep-blue), var(--navy));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .course-img i {
+            font-size: 5rem;
+            color: var(--neon-blue);
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        .course-card:hover .course-img i {
+            transform: scale(1.2) rotate(10deg);
+            color: var(--gold);
+        }
+        .course-level {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gold);
+            color: var(--dark-navy);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .course-info { padding: 25px; }
+        .course-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--neon-blue);
+        }
+        .course-info p {
+            color: var(--light-gray);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            min-height: 40px;
+        }
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--light-gray);
+        }
+        .course-meta span { display: flex; align-items: center; gap: 5px; }
+        .course-meta i { color: var(--gold); }
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .course-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        .enroll-btn {
+            padding: 8px 18px;
+            font-size: 0.85rem;
+        }
+
+        /* Quiz */
+        .quiz-section {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.2), rgba(10, 14, 39, 0.8));
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .quiz-progress {
+            flex: 1;
+            margin: 0 20px;
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .quiz-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--gold));
+            width: 0%;
+            transition: width 0.4s;
+            box-shadow: var(--shadow-neon);
+        }
+        .quiz-question {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--neon-blue);
+            font-weight: 600;
+        }
+        .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px; }
+        .quiz-option {
+            padding: 15px 20px;
+            background: rgba(30, 58, 138, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+        }
+        .quiz-option:hover {
+            border-color: var(--neon-blue);
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateX(5px);
+        }
+        .quiz-option.selected {
+            border-color: var(--gold);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        .quiz-option.correct {
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+        }
+        .quiz-option.incorrect {
+            border-color: #ff4757;
+            background: rgba(255, 71, 87, 0.1);
+            color: #ff4757;
+        }
+        .option-letter {
+            width: 35px;
+            height: 35px;
+            background: var(--neon-blue);
+            color: var(--dark-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .quiz-controls { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+        .quiz-result {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        .quiz-result.active { display: block; }
+        .quiz-score {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-blue), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+        }
+        .quiz-message { font-size: 1.2rem; margin-bottom: 20px; }
+
+        /* Daily Tips */
+        .tips-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        .tips-container::before {
+            content: '\f3ed';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            font-size: 15rem;
+            color: rgba(0, 212, 255, 0.05);
+        }
+        .tip-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-shadow: var(--shadow-gold);
+        }
+        .tip-text {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--light-gray);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.4s;
+        }
+        .tip-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--neon-blue);
+            border-radius: 20px;
+            color: var(--neon-blue);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        /* Checklist */
+        .checklist-container {
+            max-width: 800px;
+            margin: 40px auto 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        .checklist-container h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            background: rgba(30, 58, 138, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .checklist-item:hover { border-color: var(--neon-blue); }
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+        .checklist-item.checked {
+            background: rgba(0, 255, 136, 0.1);
+            border-color: #00ff88;
+        }
+        .checklist-item.checked label { text-decoration: line-through; color: #00ff88; }
+        .checklist-progress {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--neon-blue);
+            font-weight: 600;
+        }
+
+        /* Tools */
+        .tools-section {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(10, 14, 39, 0.5));
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+        .tool-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .tool-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-navy);
+            font-size: 1.3rem;
+        }
+        .tool-card h3 { color: var(--neon-blue); font-size: 1.2rem; }
+        .tool-card p { color: var(--light-gray); font-size: 0.9rem; margin-bottom: 20px; }
+        .tool-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(30, 58, 138, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-family: 'Share Tech Mono', monospace;
+            outline: none;
+            transition: var(--transition);
+            margin-bottom: 15px;
+        }
+        .tool-input:focus {
+            border-color: var(--neon-blue);
+            box-shadow: var(--shadow-neon);
+        }
+        .tool-result {
+            padding: 15px;
+            background: rgba(30, 58, 138, 0.2);
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 60px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+        }
+        .strength-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s, background 0.4s;
+            border-radius: 10px;
+        }
+        .strength-weak { background: #ff4757; }
+        .strength-fair { background: #ffa502; }
+        .strength-good { background: #00d4ff; }
+        .strength-strong { background: #00ff88; }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-visual {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.3), rgba(0, 212, 255, 0.1));
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .about-visual i {
+            font-size: 10rem;
+            color: var(--neon-blue);
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .about-text p { margin-bottom: 15px; color: var(--light-gray); }
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .about-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(30, 58, 138, 0.2);
+            border-radius: 8px;
+            border-left: 3px solid var(--gold);
+        }
+        .about-feature i { color: var(--gold); }
+
+        /* Contact */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.1), rgba(10, 14, 39, 0.5));
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        .contact-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+        .contact-item:hover {
+            border-color: var(--neon-blue);
+            transform: translateX(5px);
+        }
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--deep-blue));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .contact-item h4 { color: var(--gold); margin-bottom: 5px; }
+        .contact-item p { color: var(--light-gray); }
+        .contact-form {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--neon-blue);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(30, 58, 138, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--neon-blue);
+            box-shadow: var(--shadow-neon);
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-error {
+            color: #ff4757;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        .form-error.show { display: block; }
+
+        /* Footer */
+        footer {
+            background: var(--dark-navy);
+            border-top: 1px solid var(--border-color);
+            padding: 60px 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h3 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .footer-col p, .footer-col a {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+            line-height: 2;
+            transition: var(--transition);
+            display: block;
+        }
+        .footer-col a:hover { color: var(--neon-blue); padding-left: 5px; }
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .footer-socials a {
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--border-color);
+            color: var(--neon-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            padding: 0;
+        }
+        .footer-socials a:hover {
+            background: var(--neon-blue);
+            color: var(--dark-navy);
+            transform: translateY(-3px);
+            padding-left: 0;
+            box-shadow: var(--shadow-neon);
+        }
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            text-align: center;
+            color: var(--light-gray);
+            font-size: 0.85rem;
+        }
+
+        /* Floating Elements */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--deep-blue));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            border: none;
+            box-shadow: var(--shadow-neon);
+        }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-5px); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(5, 8, 24, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--bg-color);
+            border: 1px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: zoomIn 0.3s ease;
+            box-shadow: var(--shadow-neon);
+        }
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--neon-blue);
+            background: none;
+            border: none;
+        }
+        .modal h2 {
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+        }
+        .modal p { margin-bottom: 15px; color: var(--light-gray); }
+        .modal ul { margin-left: 20px; color: var(--light-gray); }
+        .modal ul li { margin-bottom: 10px; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Backend Notice */
+        .backend-notice {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--gold);
+        }
+        .backend-notice i { margin-right: 8px; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            .stat-item { border-right: none; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+            .stat-item:last-child { border-bottom: none; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--dark-navy);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                gap: 30px;
+                transition: var(--transition);
+            }
+            .nav-links.active { left: 0; }
+            .hamburger { display: block; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title h2 { font-size: 1.8rem; }
+            .quiz-container, .tips-container, .contact-form { padding: 25px; }
+            .quiz-header { flex-direction: column; gap: 15px; }
+            .quiz-progress { width: 100%; margin: 0; }
+            .about-features { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-shield-halved"></i>
+                Cyber<span>Hub</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#basics">Basics</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#tips">Tips</a></li>
+                <li><a href="#tools">Tools</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button class="search-toggle" id="searchToggle" title="Search"><i class="fas fa-search"></i></button>
+                <button class="theme-toggle" id="themeToggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+                <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search topics, courses, tips...">
+            <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="badge"><i class="fas fa-lock"></i> SECURE YOUR DIGITAL LIFE</div>
+            <h1>Cybersecurity Basics Everyone Should Know</h1>
+            <p>Stay Smart. Stay Safe. Stay Secure!</p>
+            <div class="hero-btns">
+                <a href="#courses" class="btn btn-gold"><i class="fas fa-rocket"></i> Get Started</a>
+                <a href="#basics" class="btn btn-neon"><i class="fas fa-book"></i> Explore Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="25000">0</div>
+                    <div class="stat-label">Active Learners</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Expert Courses</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="500">0</div>
+                    <div class="stat-label">Security Tips</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="98">0</div>
+                    <div class="stat-label">Success Rate %</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Basics -->
+    <section id="basics">
+        <div class="container">
+            <div class="section-title fade-in">
+                <p class="subtitle">// Foundation</p>
+                <h2>Cybersecurity Basics</h2>
+                <div class="neon-line"></div>
+            </div>
+            <div class="basics-grid" id="basicsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Courses -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <p class="subtitle">// Learning Paths</p>
+                <h2>Our Cybersecurity Courses</h2>
+                <div class="neon-line"></div>
+            </div>
+            <div class="courses-filter fade-in" id="coursesFilter">
+                <button class="filter-btn active" data-filter="all">All Courses</button>
+                <button class="filter-btn" data-filter="beginner">Beginner</button>
+                <button class="filter-btn" data-filter="intermediate">Intermediate</button>
+                <button class="filter-btn" data-filter="advanced">Advanced</button>
+            </div>
+            <div class="courses-grid" id="coursesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <p class="subtitle">// Test Your Knowledge</p>
+                <h2>Interactive Cybersecurity Quiz</h2>
+                <div class="neon-line"></div>
+            </div>
+            <div class="quiz-container fade-in">
+                <div id="quizContent">
+                    <div class="quiz-header">
+                        <span class="mono" id="quizCounter">Question 1/10</span>
+                        <div class="quiz-progress">
+                            <div class="quiz-progress-bar" id="quizProgress"></div>
+                        </div>
+                        <span class="mono" id="quizScore">Score: 0</span>
+                    </div>
+                    <h3 class="quiz-question" id="quizQuestion"></h3>
+                    <div class="quiz-options" id="quizOptions"></div>
+                    <div class="quiz-controls">
+                        <button class="btn btn-neon" id="prevBtn" disabled><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button class="btn btn-gold" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="quiz-result" id="quizResult">
+                    <i class="fas fa-trophy" style="font-size: 4rem; color: var(--gold);"></i>
+                    <h2 style="margin-top: 20px;">Quiz Completed!</h2>
+                    <div class="quiz-score" id="finalScore">0%</div>
+                    <p class="quiz-message" id="quizMessage"></p>
+                    <button class="btn btn-gold" id="restartQuiz"><i class="fas fa-redo"></i> Restart Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Tips -->
+    <section id="tips">
+        <div class="container">
+            <div class="section-title fade-in">
+                <p class="subtitle">// Daily Wisdom</p>
+                <h2>Daily Security Tips</h2>
+                <div class="neon-line"></div>
+            </div>
+            <div class="tips-container fade-in">
+                <div class="tip-icon"><i class="fas fa-lightbulb"></i></div>
+                <div class="tip-category" id="tipCategory">PASSWORD SECURITY</div>
+                <p class="tip-text" id="tipText">Loading tip...</p>
+                <button class="btn btn-neon" id="nextTipBtn"><i class="fas fa-sync-alt"></i> Next Tip</button>
+            </div>
+
+            <div class="checklist-container fade-in">
+                <h3><i class="fas fa-tasks"></i> Personal Safety Checklist</h3>
+                <div id="checklistItems"></div>
+                <div class="checklist-progress" id="checklistProgress">0 of 8 completed</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools -->
+    <section id="tools" class="tools-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <p class="subtitle">// Interactive Tools</p>
+                <h2>Cybersecurity Tools</h2>
+                <div class="neon-line"></div>
+            </div>
+            <div class="tools-grid">
+                <!-- Password Strength Checker -->
+                <div class="tool-card fade-in">
+                    <div class="tool-header">
+                        <div class="tool-icon"><i class="fas fa-key"></i></div>
+                        <h3>Password Strength Checker</h3>
+                    </div>
+                    <p>Test your password strength locally. Your password never leaves your browser.</p>
+                    <input type="password" class="tool-input" id="passwordInput" placeholder="Enter password to test...">
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="strengthFill"></div>
+                    </div>
+                    <div class="tool-result" id="passwordResult">Enter a password to check its strength.</div>
+                </div>
+
+                <!-- Phishing Checker -->
+                <div class="tool-card fade-in">
+                    <div class="tool-header">
+                        <div class="tool-icon"><i class="fas fa-fish"></i></div>
+                        <h3>Phishing URL Checker</h3>
+                    </div>
+                    <p>Analyze URLs for common phishing indicators. Educational tool only.</p>
+                    <input type="text" class="tool-input" id="phishingInput" placeholder="Enter URL to analyze...">
+                    <button class="btn btn-neon" id="checkPhishingBtn" style="width: 100%;"><i class="fas fa-search"></i> Analyze URL</button>
+                    <div class="tool-result" id="phishingResult">Enter a URL to check for phishing signs.</div>
+                </div>
+
+                <!-- Knowledge Test -->
+                <div class="tool-card fade-in">
+                    <div class="tool-header">
+                        <div class="tool-icon"><i class="fas fa-brain"></i></div>
+                        <h3>Quick Knowledge Test</h3>
+                    </div>
+                    <p>Test your cybersecurity knowledge with a random question.</p>
+                    <button class="btn btn-gold" id="randomQuestionBtn" style="width: 100%;"><i class="fas fa-dice"></i> Get Random Question</button>
+                    <div class="tool-result" id="knowledgeResult">Click the button to get a random cybersecurity question.</div>
+                </div>
+
+                <!-- Email Safety Checker -->
+                <div class="tool-card fade-in">
+                    <div class="tool-header">
+                        <div class="tool-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <h3>Email Safety Analyzer</h3>
+                    </div>
+                    <p>Learn to identify suspicious email patterns and red flags.</p>
+                    <button class="btn btn-neon" id="emailCheckBtn" style="width: 100%;"><i class="fas fa-envelope"></i> Show Red Flags</button>
+                    <div class="tool-result" id="emailResult">Click to learn about email warning signs.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-visual fade-in">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <div class="about-text fade-in">
+                    <p class="subtitle" style="color: var(--neon-blue); letter-spacing: 3px; margin-bottom: 10px;">// About Us</p>
+                    <h2>Empowering Digital Citizens</h2>
+                    <p>In today's connected world, cybersecurity is no longer optional—it's essential. At Cybersecurity Learning Hub, we believe everyone deserves to understand how to protect their digital life.</p>
+                    <p>Our mission is to make cybersecurity education accessible, engaging, and practical for everyone—from beginners to professionals. We provide comprehensive courses, interactive tools, and real-world tips to help you stay safe online.</p>
+                    <div class="about-features">
+                        <div class="about-feature"><i class="fas fa-check-circle"></i> Expert-Led Content</div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i> Hands-On Learning</div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i> Real-World Scenarios</div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i> 24/7 Access</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <p class="subtitle">// Get In Touch</p>
+                <h2>Contact Us</h2>
+                <div class="neon-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Our Location</h4>
+                            <p>Cyber Tower, Block A, Blue Area, Islamabad, Pakistan</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>info@cyberhub.pk</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+92 51 1234567</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Working Hours</h4>
+                            <p>Mon - Sat: 9:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form fade-in" id="contactForm">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="contactName" placeholder="Your name">
+                        <span class="form-error" id="nameError">Please enter your name</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" id="contactEmail" placeholder="your@email.com">
+                        <span class="form-error" id="emailError">Please enter a valid email</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject *</label>
+                        <input type="text" id="contactSubject" placeholder="Subject">
+                        <span class="form-error" id="subjectError">Please enter a subject</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Message *</label>
+                        <textarea id="contactMessage" placeholder="Your message..."></textarea>
+                        <span class="form-error" id="messageError">Please enter your message</span>
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="width: 100%;"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    <div class="backend-notice">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Note:</strong> This is a demo form. For production use, a secure backend (Node.js, PHP, Python, etc.) with a database is required to receive and store messages.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3><i class="fas fa-shield-halved" style="color: var(--neon-blue);"></i> CyberHub</h3>
+                    <p>Your trusted platform for cybersecurity education. Learn, practice, and stay secure in the digital world.</p>
+                    <div class="footer-socials">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#basics">Basics</a>
+                    <a href="#courses">Courses</a>
+                    <a href="#quiz">Quiz</a>
+                    <a href="#about">About Us</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Courses</h3>
+                    <a href="#courses">Cybersecurity Fundamentals</a>
+                    <a href="#courses">Ethical Hacking</a>
+                    <a href="#courses">Network Security</a>
+                    <a href="#courses">Password Security</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <a href="#tips">Security Tips</a>
+                    <a href="#tools">Free Tools</a>
+                    <a href="#contact">Contact Us</a>
+                    <a href="#quiz">Take Quiz</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cybersecurity Learning Hub. All Rights Reserved. | Stay Safe. Stay Secure.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Elements -->
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h2 id="modalTitle">Title</h2>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // ================= DATA =================
+        const basicsData = [
+            { icon: 'fa-key', title: 'Use Strong Passwords', desc: 'Create unique, complex passwords with 12+ characters using letters, numbers, and symbols. Never reuse passwords across accounts.' },
+            { icon: 'fa-mobile-screen', title: 'Enable Two-Factor Authentication', desc: 'Add an extra layer of security by requiring a second form of verification beyond your password.' },
+            { icon: 'fa-link-slash', title: 'Avoid Suspicious Links', desc: 'Never click on unknown links in emails, messages, or websites. Hover to preview URLs before clicking.' },
+            { icon: 'fa-user-shield', title: 'Protect Personal Information', desc: 'Be cautious about sharing personal details online. Limit what you post on social media and public platforms.' },
+            { icon: 'fa-wifi', title: 'Use Secure Wi-Fi Networks', desc: 'Avoid public Wi-Fi for sensitive transactions. Use VPNs when connecting to untrusted networks.' },
+            { icon: 'fa-download', title: 'Keep Software Updated', desc: 'Regularly update your operating system, browsers, and apps to patch security vulnerabilities.' },
+            { icon: 'fa-database', title: 'Back Up Your Data', desc: 'Maintain regular backups of important files using the 3-2-1 rule: 3 copies, 2 different media, 1 offsite.' },
+            { icon: 'fa-globe', title: 'Practice Safe Browsing', desc: 'Look for HTTPS in URLs, avoid suspicious websites, and use reputable antivirus software.' }
+        ];
+
+        const coursesData = [
+            { id: 1, name: 'Cybersecurity Fundamentals', price: 1500, level: 'beginner', icon: 'fa-shield-halved', duration: '8 Weeks', lessons: 24, desc: 'Master the core concepts of cybersecurity and build a strong foundation.' },
+            { id: 2, name: 'Ethical Hacking Basics', price: 2500, level: 'intermediate', icon: 'fa-user-secret', duration: '10 Weeks', lessons: 32, desc: 'Learn penetration testing techniques and ethical hacking methodologies.' },
+            { id: 3, name: 'Network Security', price: 2000, level: 'intermediate', icon: 'fa-network-wired', duration: '8 Weeks', lessons: 28, desc: 'Protect networks from intrusions and learn firewall configurations.' },
+            { id: 4, name: 'Internet Safety', price: 1000, level: 'beginner', icon: 'fa-globe', duration: '4 Weeks', lessons: 16, desc: 'Essential online safety practices for everyday internet users.' },
+            { id: 5, name: 'Password Security', price: 800, level: 'beginner', icon: 'fa-lock', duration: '3 Weeks', lessons: 12, desc: 'Master password management and authentication best practices.' },
+            { id: 6, name: 'Data Protection', price: 1200, level: 'advanced', icon: 'fa-database', duration: '6 Weeks', lessons: 20, desc: 'Advanced data encryption, privacy laws, and protection strategies.' }
+        ];
+
+        const quizQuestions = [
+            { q: 'What does "HTTPS" stand for?', options: ['HyperText Transfer Protocol Secure', 'High Text Transfer Protocol Secure', 'HyperText Transmission Protocol Safe', 'Home Transfer Text Protocol Secure'], correct: 0 },
+            { q: 'Which of the following is the strongest password?', options: ['password123', 'John2024', 'P@ssw0rd!', 'Tr5#kL9$mN2@pQ'], correct: 3 },
+            { q: 'What is phishing?', options: ['A type of computer virus', 'Fraudulent attempts to steal sensitive information', 'A network protocol', 'A type of firewall'], correct: 1 },
+            { q: 'What does 2FA stand for?', options: ['Two-Factor Authentication', 'Two-Firewall Access', 'Two-Frequency Access', 'Two-File Authorization'], correct: 0 },
+            { q: 'Which is NOT a sign of a phishing email?', options: ['Urgent language', 'Generic greetings', 'Personalized sender name you know', 'Suspicious links'], correct: 2 },
+            { q: 'What is malware?', options: ['Hardware failure', 'Malicious software designed to damage systems', 'A type of network', 'A security protocol'], correct: 1 },
+            { q: 'What is the best way to protect your Wi-Fi network?', options: ['Use default password', 'Share password publicly', 'Use WPA3 encryption with strong password', 'Disable encryption'], correct: 2 },
+            { q: 'What is a firewall?', options: ['A physical wall', 'Network security system that monitors traffic', 'A type of virus', 'A web browser'], correct: 1 },
+            { q: 'How often should you update your software?', options: ['Never', 'Only when broken', 'As soon as updates are available', 'Once a year'], correct: 2 },
+            { q: 'What is social engineering?', options: ['Building social media apps', 'Manipulating people to reveal confidential info', 'Social network design', 'Community engineering'], correct: 1 }
+        ];
+
+        const tipsData = [
+            { category: 'PASSWORD SECURITY', text: 'Use a password manager to generate and store unique passwords for every account. Never reuse passwords!' },
+            { category: 'PHISHING AWARENESS', text: 'Always verify the sender\'s email address. Phishers often use lookalike domains like "paypa1.com" instead of "paypal.com".' },
+            { category: 'MOBILE SECURITY', text: 'Only download apps from official app stores (Google Play, Apple App Store). Avoid third-party sources.' },
+            { category: 'PUBLIC WI-FI', text: 'Never access banking or sensitive accounts on public Wi-Fi without a VPN. Public networks can be easily monitored.' },
+            { category: 'SOFTWARE UPDATES', text: 'Enable automatic updates on all your devices. Updates often contain critical security patches.' },
+            { category: 'BACKUP STRATEGY', text: 'Follow the 3-2-1 backup rule: 3 copies of your data, on 2 different media types, with 1 stored offsite.' },
+            { category: 'SOCIAL MEDIA', text: 'Review your privacy settings regularly. Limit what personal information is visible to the public.' },
+            { category: 'EMAIL SECURITY', text: 'Be suspicious of unexpected attachments, even from known contacts. Their account may be compromised.' },
+            { category: 'TWO-FACTOR AUTH', text: 'Enable 2FA on all important accounts. Use authenticator apps instead of SMS when possible.' },
+            { category: 'DATA ENCRYPTION', text: 'Encrypt sensitive files and communications. Look for end-to-end encryption in messaging apps.' }
+        ];
+
+        const checklistData = [
+            'I use unique passwords for each account',
+            'I have enabled 2FA on important accounts',
+            'I regularly update my software and apps',
+            'I back up my important data',
+            'I avoid clicking suspicious links',
+            'I use a VPN on public Wi-Fi',
+            'I review my privacy settings regularly',
+            'I have antivirus software installed'
+        ];
+
+        const knowledgeQuestions = [
+            { q: 'What is the most common attack vector?', a: 'Email phishing accounts for over 90% of cyber attacks.' },
+            { q: 'How long should a strong password be?', a: 'At least 12 characters with a mix of letters, numbers, and symbols.' },
+            { q: 'What is ransomware?', a: 'Malware that encrypts your files and demands payment for decryption.' },
+            { q: 'What is a zero-day vulnerability?', a: 'A software flaw unknown to the vendor, exploited before a patch exists.' },
+            { q: 'What is DDoS?', a: 'Distributed Denial of Service - overwhelming a system with traffic to make it unavailable.' },
+            { q: 'What is encryption?', a: 'The process of converting data into a code to prevent unauthorized access.' }
+        ];
+
+        // ================= INITIALIZATION =================
+        let currentQuiz = 0;
+        let quizAnswers = [];
+        let quizScore = 0;
+        let currentFilter = 'all';
+
+        // Load theme preference
+        const savedTheme = localStorage.getItem('cyber_theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        // ================= NAVIGATION =================
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                if (link.getAttribute('href').startsWith('#')) link.classList.add('active');
+            });
+        });
+
+        // Theme Toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            document.getElementById('themeToggle').innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            localStorage.setItem('cyber_theme', isLight ? 'light' : 'dark');
+        });
+
+        // Search
+        const searchOverlay = document.getElementById('searchOverlay');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        document.getElementById('searchToggle').addEventListener('click', () => {
+            searchOverlay.classList.add('active');
+            searchInput.focus();
+        });
+        document.getElementById('searchClose').addEventListener('click', () => {
+            searchOverlay.classList.remove('active');
+            searchInput.value = '';
+            searchResults.innerHTML = '';
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            if (query.length < 2) { searchResults.innerHTML = ''; return; }
+
+            const results = [];
+            basicsData.forEach(b => {
+                if (b.title.toLowerCase().includes(query) || b.desc.toLowerCase().includes(query)) {
+                    results.push({ type: 'Basic', title: b.title, section: '#basics' });
+                }
+            });
+            coursesData.forEach(c => {
+                if (c.name.toLowerCase().includes(query) || c.desc.toLowerCase().includes(query)) {
+                    results.push({ type: 'Course', title: c.name, section: '#courses' });
+                }
+            });
+            tipsData.forEach(t => {
+                if (t.text.toLowerCase().includes(query) || t.category.toLowerCase().includes(query)) {
+                    results.push({ type: 'Tip', title: t.category, section: '#tips' });
+                }
+            });
+
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
+            } else {
+                searchResults.innerHTML = results.map(r => `
+                    <div class="search-result-item" onclick="goToResult('${r.section}')">
+                        <strong style="color: var(--gold);">${r.type}:</strong> ${r.title}
+                    </div>
+                `).join('');
+            }
+        });
+
+        window.goToResult = (section) => {
+            searchOverlay.classList.remove('active');
+            searchInput.value = '';
+            searchResults.innerHTML = '';
+            document.querySelector(section).scrollIntoView({ behavior: 'smooth' });
+        };
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('show', window.scrollY > 500);
+        });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Animated Counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    animateCounter(entry.target, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+
+        function animateCounter(el, target) {
+            let current = 0;
+            const increment = target / 60;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    el.textContent = target.toLocaleString() + (target === 98 ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 30);
+        }
+
+        // ================= RENDER BASICS =================
+        function renderBasics() {
+            document.getElementById('basicsGrid').innerHTML = basicsData.map((b, i) => `
+                <div class="basic-card fade-in">
+                    <div class="basic-icon"><i class="fas ${b.icon}"></i></div>
+                    <h3>${b.title}</h3>
+                    <p>${b.desc}</p>
+                    <button class="learn-more" onclick="showBasicDetail(${i})">Learn More <i class="fas fa-arrow-right"></i></button>
+                </div>
+            `).join('');
+            document.querySelectorAll('#basicsGrid .fade-in').forEach(el => observer.observe(el));
+        }
+
+        window.showBasicDetail = (index) => {
+            const b = basicsData[index];
+            document.getElementById('modalTitle').textContent = b.title;
+            document.getElementById('modalContent').innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <i class="fas ${b.icon}" style="font-size: 4rem; color: var(--gold);"></i>
+                </div>
+                <p>${b.desc}</p>
+                <h4 style="color: var(--neon-blue); margin: 20px 0 10px;">Key Points:</h4>
+                <ul>
+                    <li>Always be vigilant and proactive about security</li>
+                    <li>Regularly review and update your practices</li>
+                    <li>Stay informed about new threats and vulnerabilities</li>
+                    <li>Educate others about cybersecurity best practices</li>
+                </ul>
+            `;
+            document.getElementById('modalOverlay').classList.add('active');
+        };
+
+        document.getElementById('modalClose').addEventListener('click', () => {
+            document.getElementById('modalOverlay').classList.remove('active');
+        });
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modalOverlay') {
+                document.getElementById('modalOverlay').classList.remove('active');
+            }
+        });
+
+        // ================= RENDER COURSES =================
+        function renderCourses(filter = 'all') {
+            const filtered = filter === 'all' ? coursesData : coursesData.filter(c => c.level === filter);
+            document.getElementById('coursesGrid').innerHTML = filtered.map(c => `
+                <div class="course-card fade-in visible">
+                    <div class="course-img">
+                        <i class="fas ${c.icon}"></i>
+                        <span class="course-level">${c.level.toUpperCase()}</span>
+                    </div>
+                    <div class="course-info">
+                        <h3>${c.name}</h3>
+                        <p>${c.desc}</p>
+                        <div class="course-meta">
+                            <span><i class="fas fa-clock"></i> ${c.duration}</span>
+                            <span><i class="fas fa-book"></i> ${c.lessons} Lessons</span>
+                        </div>
+                        <div class="course-footer">
+                            <span class="course-price">Rs. ${c.price.toLocaleString()}</span>
+                            <button class="btn btn-gold enroll-btn" onclick="enrollCourse(${c.id})">Enroll Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.enrollCourse = (id) => {
+            const course = coursesData.find(c => c.id === id);
+            document.getElementById('modalTitle').textContent = 'Enrollment Information';
+            document.getElementById('modalContent').innerHTML = `
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <i class="fas ${course.icon}" style="font-size: 3rem; color: var(--gold);"></i>
+                </div>
+                <h3 style="color: var(--neon-blue); text-align: center;">${course.name}</h3>
+                <p style="text-align: center; font-size: 1.5rem; color: var(--gold); font-family: 'Orbitron', sans-serif; margin: 15px 0;">Rs. ${course.price.toLocaleString()}</p>
+                <p>To enroll in this course, please contact our admissions team:</p>
+                <ul>
+                    <li><strong>Email:</strong> admissions@cyberhub.pk</li>
+                    <li><strong>Phone:</strong> +92 51 1234567</li>
+                    <li><strong>WhatsApp:</strong> +92 300 1234567</li>
+                </ul>
+                <div class="backend-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Note:</strong> This is a demo website. Real enrollment requires a secure backend with payment gateway integration (JazzCash, Easypaisa, bank transfer, etc.).
+                </div>
+            `;
+            document.getElementById('modalOverlay').classList.add('active');
+        };
+
+        document.getElementById('coursesFilter').addEventListener('click', (e) => {
+            if (e.target.classList.contains('filter-btn')) {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilter = e.target.dataset.filter;
+                renderCourses(currentFilter);
+            }
+        });
+
+        // ================= QUIZ =================
+        function loadQuizQuestion() {
+            const q = quizQuestions[currentQuiz];
+            document.getElementById('quizQuestion').textContent = q.q;
+            document.getElementById('quizCounter').textContent = `Question ${currentQuiz + 1}/${quizQuestions.length}`;
+            document.getElementById('quizProgress').style.width = `${((currentQuiz + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('quizScore').textContent = `Score: ${quizScore}`;
+            document.getElementById('prevBtn').disabled = currentQuiz === 0;
+            document.getElementById('nextBtn').textContent = currentQuiz === quizQuestions.length - 1 ? 'Finish' : 'Next';
+            document.getElementById('nextBtn').innerHTML = currentQuiz === quizQuestions.length - 1 
+                ? 'Finish <i class="fas fa-flag-checkered"></i>' 
+                : 'Next <i class="fas fa-arrow-right"></i>';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('quizOptions').innerHTML = q.options.map((opt, i) => `
+                <div class="quiz-option ${quizAnswers[currentQuiz] === i ? 'selected' : ''}" onclick="selectOption(${i})">
+                    <span class="option-letter">${letters[i]}</span>
+                    <span>${opt}</span>
+                </div>
+            `).join('');
+        }
+
+        window.selectOption = (index) => {
+            quizAnswers[currentQuiz] = index;
+            document.querySelectorAll('.quiz-option').forEach((opt, i) => {
+                opt.classList.toggle('selected', i === index);
+            });
+            localStorage.setItem('cyber_quiz_answers', JSON.stringify(quizAnswers));
+        };
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (quizAnswers[currentQuiz] === undefined) {
+                alert('Please select an answer before proceeding.');
+                return;
+            }
+            if (currentQuiz < quizQuestions.length - 1) {
+                currentQuiz++;
+                loadQuizQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentQuiz > 0) {
+                currentQuiz--;
+                loadQuizQuestion();
+            }
+        });
+
+        function finishQuiz() {
+            quizScore = 0;
+            quizAnswers.forEach((ans, i) => {
+                if (ans === quizQuestions[i].correct) quizScore++;
+            });
+            const percentage = Math.round((quizScore / quizQuestions.length) * 100);
+            document.getElementById('finalScore').textContent = `${percentage}%`;
+            let message = '';
+            if (percentage >= 80) message = '🏆 Excellent! You have strong cybersecurity knowledge!';
+            else if (percentage >= 60) message = '👍 Good job! Keep learning to improve your security awareness.';
+            else if (percentage >= 40) message = '📚 Not bad! Consider reviewing our courses to strengthen your knowledge.';
+            else message = '🔐 Time to learn! Start with our basics section to build your foundation.';
+            document.getElementById('quizMessage').textContent = `You scored ${quizScore} out of ${quizQuestions.length}. ${message}`;
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('quizResult').classList.add('active');
+            localStorage.setItem('cyber_quiz_score', percentage);
+        }
+
+        document.getElementById('restartQuiz').addEventListener('click', () => {
+            currentQuiz = 0;
+            quizAnswers = [];
+            quizScore = 0;
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('quizResult').classList.remove('active');
+            loadQuizQuestion();
+            localStorage.removeItem('cyber_quiz_answers');
+        });
+
+        // Restore quiz progress
+        const savedAnswers = localStorage.getItem('cyber_quiz_answers');
+        if (savedAnswers) {
+            quizAnswers = JSON.parse(savedAnswers);
+            const answeredCount = quizAnswers.filter(a => a !== undefined).length;
+            if (answeredCount > 0 && answeredCount < quizQuestions.length) {
+                currentQuiz = answeredCount - 1;
+            }
+        }
+
+        // ================= DAILY TIPS =================
+        let currentTipIndex = 0;
+        function showTip() {
+            const tip = tipsData[currentTipIndex];
+            document.getElementById('tipCategory').textContent = tip.category;
+            const tipText = document.getElementById('tipText');
+            tipText.style.opacity = 0;
+            setTimeout(() => {
+                tipText.textContent = tip.text;
+                tipText.style.opacity = 1;
+            }, 200);
+        }
+        document.getElementById('nextTipBtn').addEventListener('click', () => {
+            currentTipIndex = (currentTipIndex + 1) % tipsData.length;
+            showTip();
+        });
+
+        // ================= CHECKLIST =================
+        function renderChecklist() {
+            const savedChecklist = JSON.parse(localStorage.getItem('cyber_checklist') || '[]');
+            document.getElementById('checklistItems').innerHTML = checklistData.map((item, i) => `
+                <div class="checklist-item ${savedChecklist.includes(i) ? 'checked' : ''}">
+                    <input type="checkbox" id="check${i}" ${savedChecklist.includes(i) ? 'checked' : ''} onchange="toggleCheck(${i})">
+                    <label for="check${i}">${item}</label>
+                </div>
+            `).join('');
+            updateChecklistProgress();
+        }
+
+        window.toggleCheck = (index) => {
+            let saved = JSON.parse(localStorage.getItem('cyber_checklist') || '[]');
+            if (saved.includes(index)) saved = saved.filter(i => i !== index);
+            else saved.push(index);
+            localStorage.setItem('cyber_checklist', JSON.stringify(saved));
+            renderChecklist();
+        };
+
+        function updateChecklistProgress() {
+            const saved = JSON.parse(localStorage.getItem('cyber_checklist') || '[]');
+            document.getElementById('checklistProgress').textContent = `${saved.length} of ${checklistData.length} completed`;
+        }
+
+        // ================= TOOLS =================
+        // Password Strength Checker
+        document.getElementById('passwordInput').addEventListener('input', (e) => {
+            const password = e.target.value;
+            const result = document.getElementById('passwordResult');
+            const fill = document.getElementById('strengthFill');
+
+            if (!password) {
+                result.textContent = 'Enter a password to check its strength.';
+                result.style.color = 'var(--light-gray)';
+                fill.style.width = '0%';
+                return;
+            }
+
+            let score = 0;
+            const checks = [];
+            if (password.length >= 8) { score++; checks.push('✓ 8+ characters'); }
+            else checks.push('✗ Needs 8+ characters');
+            if (password.length >= 12) { score++; checks.push('✓ 12+ characters (excellent)'); }
+            if (/[a-z]/.test(password)) { score++; checks.push('✓ Lowercase letters'); }
+            else checks.push('✗ Add lowercase letters');
+            if (/[A-Z]/.test(password)) { score++; checks.push('✓ Uppercase letters'); }
+            else checks.push('✗ Add uppercase letters');
+            if (/[0-9]/.test(password)) { score++; checks.push('✓ Numbers'); }
+            else checks.push('✗ Add numbers');
+            if (/[^A-Za-z0-9]/.test(password)) { score++; checks.push('✓ Special characters'); }
+            else checks.push('✗ Add special characters');
+
+            const common = ['password', '123456', 'qwerty', 'admin', 'letmein', 'welcome'];
+            if (common.some(c => password.toLowerCase().includes(c))) {
+                score = Math.max(0, score - 3);
+                checks.push('⚠ Contains common patterns');
+            }
+
+            let strength, color, width;
+            if (score <= 2) { strength = 'WEAK'; color = 'strength-weak'; width = '25%'; }
+            else if (score <= 4) { strength = 'FAIR'; color = 'strength-fair'; width = '50%'; }
+            else if (score <= 5) { strength = 'GOOD'; color = 'strength-good'; width = '75%'; }
+            else { strength = 'STRONG'; color = 'strength-strong'; width = '100%'; }
+
+            fill.className = 'strength-fill ' + color;
+            fill.style.width = width;
+            result.innerHTML = `<strong style="color: ${color.includes('weak') ? '#ff4757' : color.includes('fair') ? '#ffa502' : color.includes('good') ? '#00d4ff' : '#00ff88'};">Strength: ${strength}</strong><br><br>${checks.join('<br>')}`;
+        });
+
+        // Phishing Checker
+        document.getElementById('checkPhishingBtn').addEventListener('click', () => {
+            const url = document.getElementById('phishingInput').value.trim();
+            const result = document.getElementById('phishingResult');
+            if (!url) { result.innerHTML = '<span style="color: #ff4757;">Please enter a URL to analyze.</span>'; return; }
+
+            const warnings = [];
+            let riskScore = 0;
+
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                warnings.push('⚠ Missing protocol (http:// or https://)');
+                riskScore++;
+            }
+            if (url.startsWith('http://')) {
+                warnings.push('⚠ Not using HTTPS - connection not encrypted');
+                riskScore += 2;
+            }
+            if (/\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/.test(url)) {
+                warnings.push('🚨 Uses IP address instead of domain name - HIGH RISK');
+                riskScore += 5;
+            }
+            if (url.includes('-') && (url.match(/-/g) || []).length > 3) {
+                warnings.push('⚠ Multiple hyphens in URL - suspicious pattern');
+                riskScore += 2;
+            }
+            const suspicious = ['login', 'secure', 'verify', 'account', 'update', 'bank', 'paypal', 'amazon'];
+            const urlLower = url.toLowerCase();
+            suspicious.forEach(word => {
+                if (urlLower.includes(word) && !urlLower.includes('.com/' + word)) {
+                    warnings.push(`⚠ Contains suspicious keyword: "${word}"`);
+                    riskScore++;
+                }
+            });
+            if (/@/.test(url)) {
+                warnings.push('🚨 Contains @ symbol - common phishing technique');
+                riskScore += 3;
+            }
+            if (url.length > 75) {
+                warnings.push('⚠ Unusually long URL');
+                riskScore++;
+            }
+
+            let verdict, color;
+            if (riskScore === 0) { verdict = '✓ URL appears safe (basic checks passed)'; color = '#00ff88'; }
+            else if (riskScore <= 2) { verdict = '⚠ Low risk - proceed with caution'; color = '#ffa502'; }
+            else if (riskScore <= 5) { verdict = '⚠ Medium risk - verify before visiting'; color = '#ffa502'; }
+            else { verdict = '🚨 HIGH RISK - likely phishing attempt'; color = '#ff4757'; }
+
+            result.innerHTML = `<strong style="color: ${color};">${verdict}</strong><br><br>${warnings.length > 0 ? warnings.join('<br>') : 'No obvious red flags detected.'}<br><br><em style="color: var(--light-gray); font-size: 0.85rem;">Note: This is an educational tool. Always verify URLs manually.</em>`;
+        });
+
+        // Random Knowledge Question
+        document.getElementById('randomQuestionBtn').addEventListener('click', () => {
+            const q = knowledgeQuestions[Math.floor(Math.random() * knowledgeQuestions.length)];
+            document.getElementById('knowledgeResult').innerHTML = `
+                <strong style="color: var(--neon-blue);">Q: ${q.q}</strong><br><br>
+                <strong style="color: var(--gold);">A:</strong> ${q.a}
+            `;
+        });
+
+        // Email Safety Checker
+        document.getElementById('emailCheckBtn').addEventListener('click', () => {
+            document.getElementById('emailResult').innerHTML = `
+                <strong style="color: var(--gold);">🚩 Email Red Flags:</strong><br><br>
+                • <strong>Urgent language:</strong> "Act now!" or "Your account will be closed"<br>
+                • <strong>Generic greetings:</strong> "Dear Customer" instead of your name<br>
+                • <strong>Suspicious sender:</strong> Check the actual email address, not just the display name<br>
+                • <strong>Unexpected attachments:</strong> Especially .exe, .zip, or .scr files<br>
+                • <strong>Suspicious links:</strong> Hover to preview - mismatched URLs are a red flag<br>
+                • <strong>Requests for personal info:</strong> Legitimate companies don't ask via email<br>
+                • <strong>Poor grammar/spelling:</strong> Professional emails are well-written<br>
+                • <strong>Too good to be true:</strong> Lottery wins, free gifts, huge discounts
+            `;
+        });
+
+        // ================= CONTACT FORM =================
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+
+            // Reset errors
+            document.querySelectorAll('.form-error').forEach(err => err.classList.remove('show'));
+
+            if (!name) {
+                document.getElementById('nameError').classList.add('show');
+                isValid = false;
+            }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('emailError').classList.add('show');
+                isValid = false;
+            }
+            if (!subject) {
+                document.getElementById('subjectError').classList.add('show');
+                isValid = false;
+            }
+            if (!message) {
+                document.getElementById('messageError').classList.add('show');
+                isValid = false;
+            }
+
+            if (isValid) {
+                document.getElementById('modalTitle').textContent = 'Message Sent (Demo)';
+                document.getElementById('modalContent').innerHTML = `
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <i class="fas fa-check-circle" style="font-size: 4rem; color: #00ff88;"></i>
+                    </div>
+                    <p style="text-align: center;">Thank you, <strong style="color: var(--gold);">${name}</strong>! Your message has been received (demo only).</p>
+                    <div class="backend-notice">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Note:</strong> This is a demo form. In production, your message would be sent to a secure backend server and stored in a database. A real implementation requires:
+                        <ul style="margin-top: 10px;">
+                            <li>Backend server (Node.js, PHP, Python, etc.)</li>
+                            <li>Database for storing messages</li>
+                            <li>Email service integration</li>
+                            <li>Spam protection (reCAPTCHA)</li>
+                            <li>HTTPS/SSL encryption</li>
+                        </ul>
+                    </div>
+                `;
+                document.getElementById('modalOverlay').classList.add('active');
+                e.target.reset();
+            }
+        });
+
+        // ================= INIT =================
+        function init() {
+            renderBasics();
+            renderCourses();
+            loadQuizQuestion();
+            showTip();
+            renderChecklist();
+        }
+        init();
+    </script>
+</body>
+</html>
